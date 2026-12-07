@@ -202,7 +202,7 @@ catalogs:
       version: 22.2.0
     image-meta:
       specifier: ^0.3.0
-      version: 0.3.0
+      version: 0.3.1
     jiti:
       specifier: ^2.7.0
       version: 2.7.0
@@ -404,7 +404,7 @@ importers:
         version: 22.2.0
       image-meta:
         specifier: 'catalog:'
-        version: 0.3.0
+        version: 0.3.1
       ohash:
         specifier: 'catalog:'
         version: 2.0.12
@@ -3899,8 +3899,8 @@ packages:
   ieee754@1.2.1:
     resolution: {integrity: sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==}
 
-  image-meta@0.3.0:
-    resolution: {integrity: sha512-IDxPcgtP9oUwUhcUMBfAQo27JTx9j96jFV9kpfavkANF6LvcTWEm1IouSbgMDV3G5Y5jx2SEdnHtecxV2OjGBA==}
+  image-meta@0.3.1:
+    resolution: {integrity: sha512-rKANCbmsJCZ3/q87GTWZ+8MhOvhPLjsScznVtqvBoTu6Tyq8FzdPoBUMl/ZxQXy+/5I+C1vxXwS1jSwmHgmDLQ==}
 
   immediate@3.0.6:
     resolution: {integrity: sha512-XXOFtyqDjNDAQxVfYxuF7g9Il/IbWmmlQg2MYKOH8ExIT1qg6xc4zyS3HaEEATgs1btfzxq15ciUiY7gjSXRGQ==}
@@ -8949,7 +8949,7 @@ snapshots:
 
   ieee754@1.2.1: {}
 
-  image-meta@0.3.0: {}
+  image-meta@0.3.1: {}
 
   immediate@3.0.6: {}
 
