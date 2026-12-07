@@ -172,7 +172,7 @@ catalogs:
       version: 0.53.5
     '@effect/vitest':
       specifier: ^4.0.5
-      version: 4.0.5
+      version: 4.2.0
     '@file-type/xml':
       specifier: ^1.2.0
       version: 1.2.0
@@ -355,7 +355,7 @@ importers:
         version: 4.0.5(effect@4.0.5)(redis@6.3.0(@node-rs/xxhash@1.7.8))
       '@effect/vitest':
         specifier: 'catalog:'
-        version: 4.0.5(effect@4.0.5)(vitest@5.0.5)
+        version: 4.2.0(effect@4.0.5)(vitest@5.0.5)
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.7
@@ -377,7 +377,7 @@ importers:
         version: 4.0.5(effect@4.0.5)(redis@6.3.0(@node-rs/xxhash@1.7.8))
       '@effect/vitest':
         specifier: 'catalog:'
-        version: 4.0.5(effect@4.0.5)(vitest@5.0.5)
+        version: 4.2.0(effect@4.0.5)(vitest@5.0.5)
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.7
@@ -417,7 +417,7 @@ importers:
         version: 4.0.5(effect@4.0.5)(redis@6.3.0(@node-rs/xxhash@1.7.8))
       '@effect/vitest':
         specifier: 'catalog:'
-        version: 4.0.5(effect@4.0.5)(vitest@5.0.5)
+        version: 4.2.0(effect@4.0.5)(vitest@5.0.5)
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.7
@@ -862,10 +862,10 @@ packages:
     resolution: {integrity: sha512-+6xctg9Afq/C2wlmMvd9eIFaNVvNd3WkXzO3XwcA57rvL3jwydOwvN/ULbUo4fsL4Z7Oh6pZzkg1RJu98eOG5g==}
     hasBin: true
 
-  '@effect/vitest@4.0.5':
-    resolution: {integrity: sha512-q64paZ/i4V2NiRhTyqCmT2KiDbFjlxc2EZrZca8GGt+Nf8844946HyJM5bPk/q+YeRkFSxIrlCs+J+LSfky/wA==}
+  '@effect/vitest@4.2.0':
+    resolution: {integrity: sha512-Aifs7PrGY+6tSYrUjHsnWsdA/DY3RmPiwom0kIbF4U7pf3KwVPe5OllrBhUTQabdFiS4+trc76rPbPEwQBWIfA==}
     peerDependencies:
-      effect: ^4.0.5
+      effect: ^4.2.0
       vitest: 5.0.5
 
   '@emmetio/abbreviation@2.3.3':
@@ -6014,7 +6014,7 @@ snapshots:
       '@effect/tsgo-win32-arm64': 0.53.5
       '@effect/tsgo-win32-x64': 0.53.5
 
-  '@effect/vitest@4.0.5(effect@4.0.5)(vitest@5.0.5)':
+  '@effect/vitest@4.2.0(effect@4.0.5)(vitest@5.0.5)':
     dependencies:
       effect: 4.0.5
       vitest: 5.0.5(@types/node@22.20.7)(@vitest/browser-preview@5.0.5)(@vitest/ui@5.0.5)(@voidzero-dev/vite-plus-core@1.3.0(@types/node@22.20.7)(@volar/typescript@2.4.28(typescript@7.0.2))(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(@volar/typescript@2.4.28(typescript@7.0.2))(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1)
