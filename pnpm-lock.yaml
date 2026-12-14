@@ -196,7 +196,7 @@ catalogs:
       version: 2.2.4
     effect:
       specifier: ^4.0.5
-      version: 4.0.5
+      version: 4.2.1
     file-type:
       specifier: ^22.2.0
       version: 22.2.0
@@ -268,7 +268,7 @@ importers:
     dependencies:
       '@effect/platform-node':
         specifier: 'catalog:'
-        version: 4.0.5(effect@4.0.5)(redis@6.3.0(@node-rs/xxhash@1.7.8))
+        version: 4.0.5(effect@4.2.1)(redis@6.3.0(@node-rs/xxhash@1.7.8))
       '@napi-rs/image':
         specifier: 'catalog:'
         version: 1.15.0
@@ -286,7 +286,7 @@ importers:
         version: 7.4.12(@types/node@22.20.8)(@vercel/functions@3.10.1(ws@8.22.0))(@volar/typescript@2.4.28(typescript@7.0.2))(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1)
       effect:
         specifier: 'catalog:'
-        version: 4.0.5
+        version: 4.2.1
       picocolors:
         specifier: 'catalog:'
         version: 1.1.1
@@ -311,7 +311,7 @@ importers:
     dependencies:
       '@effect/platform-node':
         specifier: 'catalog:'
-        version: 4.0.5(effect@4.0.5)(redis@6.3.0(@node-rs/xxhash@1.7.8))
+        version: 4.0.5(effect@4.2.1)(redis@6.3.0(@node-rs/xxhash@1.7.8))
       '@oxim/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -323,7 +323,7 @@ importers:
         version: link:../../packages/utils
       effect:
         specifier: 'catalog:'
-        version: 4.0.5
+        version: 4.2.1
       picocolors:
         specifier: 'catalog:'
         version: 1.1.1
@@ -348,14 +348,14 @@ importers:
         version: 1.15.0
       effect:
         specifier: 'catalog:'
-        version: 4.0.5
+        version: 4.2.1
     devDependencies:
       '@effect/platform-node':
         specifier: 'catalog:'
-        version: 4.0.5(effect@4.0.5)(redis@6.3.0(@node-rs/xxhash@1.7.8))
+        version: 4.0.5(effect@4.2.1)(redis@6.3.0(@node-rs/xxhash@1.7.8))
       '@effect/vitest':
         specifier: 'catalog:'
-        version: 4.0.5(effect@4.0.5)(vitest@5.0.5)
+        version: 4.0.5(effect@4.2.1)(vitest@5.0.5)
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.8
@@ -367,17 +367,17 @@ importers:
     dependencies:
       effect:
         specifier: 'catalog:'
-        version: 4.0.5
+        version: 4.2.1
       unstorage:
         specifier: 'catalog:'
         version: 1.17.6(@vercel/functions@3.10.1(ws@8.22.0))
     devDependencies:
       '@effect/platform-node':
         specifier: 'catalog:'
-        version: 4.0.5(effect@4.0.5)(redis@6.3.0(@node-rs/xxhash@1.7.8))
+        version: 4.0.5(effect@4.2.1)(redis@6.3.0(@node-rs/xxhash@1.7.8))
       '@effect/vitest':
         specifier: 'catalog:'
-        version: 4.0.5(effect@4.0.5)(vitest@5.0.5)
+        version: 4.0.5(effect@4.2.1)(vitest@5.0.5)
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.8
@@ -398,7 +398,7 @@ importers:
         version: 1.7.8
       effect:
         specifier: 'catalog:'
-        version: 4.0.5
+        version: 4.2.1
       file-type:
         specifier: 'catalog:'
         version: 22.2.0
@@ -414,10 +414,10 @@ importers:
     devDependencies:
       '@effect/platform-node':
         specifier: 'catalog:'
-        version: 4.0.5(effect@4.0.5)(redis@6.3.0(@node-rs/xxhash@1.7.8))
+        version: 4.0.5(effect@4.2.1)(redis@6.3.0(@node-rs/xxhash@1.7.8))
       '@effect/vitest':
         specifier: 'catalog:'
-        version: 4.0.5(effect@4.0.5)(vitest@5.0.5)
+        version: 4.0.5(effect@4.2.1)(vitest@5.0.5)
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.8
@@ -3573,8 +3573,8 @@ packages:
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
 
-  effect@4.0.5:
-    resolution: {integrity: sha512-BY4/28NlpOd99yzmV741xbVGmp+1U7tks4oB7F/Png64bTa5tm5eCA6W0RiXsnuLDDoJpjfVSo4Dnq4BZb/89Q==}
+  effect@4.2.1:
+    resolution: {integrity: sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw==}
 
   ejs@3.1.10:
     resolution: {integrity: sha512-UeJmFfOrAQS8OJWPZ4qtgHyWExa088/MtK5UEyoJGFH67cDEXkZSviOiKRCZ4Xij0zxI3JECgYs3oKx+AizQBA==}
@@ -5965,19 +5965,19 @@ snapshots:
       fast-wrap-ansi: 0.2.2
       sisteransi: 1.0.5
 
-  '@effect/platform-node-shared@4.0.5(effect@4.0.5)':
+  '@effect/platform-node-shared@4.0.5(effect@4.2.1)':
     dependencies:
       '@types/ws': 8.18.2
-      effect: 4.0.5
+      effect: 4.2.1
       ws: 8.22.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node@4.0.5(effect@4.0.5)(redis@6.3.0(@node-rs/xxhash@1.7.8))':
+  '@effect/platform-node@4.0.5(effect@4.2.1)(redis@6.3.0(@node-rs/xxhash@1.7.8))':
     dependencies:
-      '@effect/platform-node-shared': 4.0.5(effect@4.0.5)
-      effect: 4.0.5
+      '@effect/platform-node-shared': 4.0.5(effect@4.2.1)
+      effect: 4.2.1
       redis: 6.3.0(@node-rs/xxhash@1.7.8)
       undici: 8.12.3
     transitivePeerDependencies:
@@ -6015,9 +6015,9 @@ snapshots:
       '@effect/tsgo-win32-arm64': 0.53.5
       '@effect/tsgo-win32-x64': 0.53.5
 
-  '@effect/vitest@4.0.5(effect@4.0.5)(vitest@5.0.5)':
+  '@effect/vitest@4.0.5(effect@4.2.1)(vitest@5.0.5)':
     dependencies:
-      effect: 4.0.5
+      effect: 4.2.1
       vitest: 5.0.5(@types/node@22.20.8)(@vitest/browser-preview@5.0.5)(@vitest/ui@5.0.5)(@voidzero-dev/vite-plus-core@1.3.0(@types/node@22.20.8)(@volar/typescript@2.4.28(typescript@7.0.2))(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1))(@volar/typescript@2.4.28(typescript@7.0.2))(jiti@2.7.0)(typescript@7.0.2)(yaml@2.9.1)
 
   '@emmetio/abbreviation@2.3.3':
@@ -8570,7 +8570,7 @@ snapshots:
 
   ee-first@1.1.1: {}
 
-  effect@4.0.5: {}
+  effect@4.2.1: {}
 
   ejs@3.1.10:
     dependencies:
