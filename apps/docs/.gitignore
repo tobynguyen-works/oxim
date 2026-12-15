@@ -1,5 +1,5 @@
-node_modules/
-.blume/
-dist/
+node_modules
+.output
+.env
 .env.local
-.vercel/
+.vercel

@@ -3,17 +3,13 @@ title: Vite
 description: Install Oxim, import it to your web bundlers
 ---
 
-:::warning
-Oxim does not support 32-bit system.
-:::
-
 ```package-install
-@oxim/vite@rc
+@oxim/vite
 ```
 
 Then, declare it in your `vite.config.ts`
 
-```ts vite.config.ts
+```ts title="vite.config.ts"
 import { defineConfig } from 'vite'
 import Oxim from '@oxim/vite'
 
@@ -26,7 +22,6 @@ export default defineConfig({
         minQuality: 30,
       },
       jpeg: {
-        method: 'lossy',
         quality: 50,
       },
     }),

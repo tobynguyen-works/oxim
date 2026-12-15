@@ -1,10 +1,6 @@
 ---
 title: Welcome to Oxim
 description: Get started with Oxim. Install the package, configure it, and see how much bandwidth you have saved.
-
-sidebar:
-  label: Welcome
-  icon: rocket
 ---
 
 ## What Oxim?
