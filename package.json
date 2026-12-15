@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@effect/tsgo": "catalog:",
-    "@total-typescript/tsconfig": "catalog:",
+    "@tobyngn/tsconfig": "catalog:",
     "jiti": "catalog:",
     "taze": "catalog:",
     "tegami": "catalog:",
