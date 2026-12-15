@@ -1,4 +1,5 @@
 {
+  "$schema": "./node_modules/@effect/tsgo/schema.json",
   "extends": "@tobyngn/tsconfig/bundler/no-dom",
   "compilerOptions": {
     "plugins": [
