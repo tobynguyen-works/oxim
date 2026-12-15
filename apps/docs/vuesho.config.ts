@@ -3,6 +3,7 @@ import { defineDocs } from 'vuesho/content'
 import { ogImagePlugin } from 'vuesho/og'
 import { stepsPlugin } from 'vuesho/markdown'
 import { autoTypeTablePlugin } from '@vuesho/typescript'
+import { googleFonts } from 'takumi-js/helpers'
 
 import vitesseLight from '@pierre/highlights/themes/vitesse-light'
 import vitesseDark from '@pierre/highlights/themes/vitesse-dark'
@@ -12,7 +13,9 @@ const docs = defineDocs()
 export default createSite(docs.toSource())
   .plugins(
     recommendedPreset({ rss: false, image: false }),
-    ogImagePlugin(),
+    ogImagePlugin({
+      options: () => ({ fonts: googleFonts(['Geist', 'Geist Mono']) }),
+    }),
     stepsPlugin(),
     autoTypeTablePlugin(),
   )
@@ -31,4 +34,6 @@ export default createSite(docs.toSource())
       },
       logo: '/logo.svg',
     },
+
+    head: [{ tag: 'link', attrs: { rel: 'icon', href: '/favicon.svg' } }],
   })

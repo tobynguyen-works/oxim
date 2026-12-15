@@ -5,4 +5,6 @@ import SpaciousLayout from 'vuesho/layouts/spacious'
 export default defineTheme({
   extends: defaultTheme,
   layouts: { default: SpaciousLayout },
+  // @ts-ignore
+  bodies: { 'og-image': () => import('./OgImage.vue') },
 })
