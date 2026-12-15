@@ -15,7 +15,6 @@ catalog:
   '@effect/vitest': ^4.2.1
   '@napi-rs/image': ^1.15.0
   '@node-rs/xxhash': ^1.7.8
-  '@total-typescript/tsconfig': ^1.0.4
   '@types/node': ^22
   blume: ^2.2.3
   effect: ^4.2.1
@@ -24,7 +23,6 @@ catalog:
   picocolors: ^1.1.1
   pretty-bytes: ^7.2.0
   tegami: ^1.5.0
-  typescript: ^7.0.2
   unstorage: ^1.17.6
   ohash: ^2.0.12
   taze: ^21.3.0

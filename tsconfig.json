@@ -2,6 +2,7 @@
   "$schema": "./node_modules/@effect/tsgo/schema.json",
   "extends": "@tobyngn/tsconfig/bundler/no-dom",
   "compilerOptions": {
+    "types": ["node"],
     "plugins": [
       {
         "name": "@effect/language-service",

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "ready": "vp check && vp run -r test && vp run -r build",
-    "prepare": "vp config && effect-tsgo patch --no-typescript --oxlint",
+    "prepare": "vp config && effect-tsgo patch --no-typescript --oxlint --tsrs",
     "tegami": "jiti scripts/tegami.ts",
     "up": "taze"
   },
