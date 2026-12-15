@@ -7,12 +7,9 @@ import {
 import { tryPromise } from 'effect/Effect'
 import { CannotCompressImageError } from '../errors'
 
-export const pngLosslessCompressor = (
-  buffer: Uint8Array,
-  options: PNGLosslessOptions = { strip: true },
-) =>
+export const pngLosslessCompressor = (buffer: Uint8Array, options?: PNGLosslessOptions) =>
   tryPromise({
-    try: () => losslessCompressPng(buffer, options),
+    try: () => losslessCompressPng(buffer, { ...options, strip: true }),
     catch: (unknown) =>
       new CannotCompressImageError(unknown instanceof Error ? unknown.message : undefined),
   })

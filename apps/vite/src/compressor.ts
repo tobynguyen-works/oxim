@@ -25,15 +25,17 @@ export const compress = (input: Uint8Array<ArrayBufferLike>, compressor: Compres
 
     switch (compressor) {
       case 'avif':
-        if (config.avif.method === 'lossless') return compressors.avif.lossless(input, config.avif)
-        return compressors.avif.lossy(input, config.avif)
+        if (config.avif.method === 'lossless')
+          return yield* compressors.avif.lossless(input, config.avif)
+        return yield* compressors.avif.lossy(input, config.avif)
       case 'png':
-        if (config.png.method === 'lossless') return compressors.png.lossless(input, config.png)
-        return compressors.png.lossy(input, config.png)
+        if (config.png.method === 'lossless')
+          return yield* compressors.png.lossless(input, config.png)
+        return yield* compressors.png.lossy(input, config.png)
       case 'webp':
-        if (config.webp.method === 'lossless') return compressors.webp.lossless(input)
-        return compressors.webp.lossy(input, config.webp.quality)
+        if (config.webp.method === 'lossless') return yield* compressors.webp.lossless(input)
+        return yield* compressors.webp.lossy(input, config.webp.quality)
       default:
-        return compressors.jpeg(input, config.jpeg.quality)
+        return yield* compressors.jpeg(input, config.jpeg.quality)
     }
   })
