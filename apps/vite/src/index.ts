@@ -7,15 +7,17 @@ import { sync, tap, timed } from 'effect/Effect'
 import pc from 'picocolors'
 import { createLogger, Logger } from './services/logger'
 import { program } from './program'
-import { createStorageService, StorageService } from '@oxim/storage'
 import { CACHE_FOLDER } from './constants'
 import { ConfigService, defaultConfig, type Config } from '@oxim/core'
+import { KeyValueStore } from 'effect/persistence'
 
 export default function Oxim(opts: Partial<Config> = {}): Plugin {
   const options = { ...defaultConfig, ...opts } satisfies Config
 
   const ConfigLive = Layer.succeed(ConfigService, options)
-  const StorageLive = Layer.effect(StorageService, createStorageService(CACHE_FOLDER))
+  const StorageLive = KeyValueStore.layerFileSystem(CACHE_FOLDER).pipe(
+    Layer.provide(NodeServices.layer),
+  )
 
   return {
     name: pkg.name,

@@ -37,7 +37,6 @@
   "dependencies": {
     "@effect/platform-node": "catalog:",
     "@oxim/core": "workspace:*",
-    "@oxim/storage": "workspace:*",
     "@oxim/utils": "workspace:*",
     "effect": "catalog:",
     "picocolors": "catalog:"

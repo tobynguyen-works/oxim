@@ -1,4 +1,3 @@
-import { StorageService } from '@oxim/storage'
 import { formatBytes, hash } from '@oxim/utils'
 import { Array, Duration, Effect, Option, Path, pipe, Ref } from 'effect'
 import type { OutputBundle } from 'vite/rolldown'
@@ -11,11 +10,12 @@ import { garbageCollector } from './gc'
 import { CacheSchema, ConfigService, type Cache } from '@oxim/core'
 import { decodeUnknownOption } from 'effect/Schema'
 import pkg from '../package.json'
+import { KeyValueStore } from 'effect/persistence'
 
 export const program = (bundles: OutputBundle) =>
   Effect.gen(function* () {
     const path = yield* Path.Path
-    const storage = yield* StorageService
+    const storage = yield* KeyValueStore.KeyValueStore
     const config = yield* ConfigService
     const logger = yield* Logger
 
@@ -41,7 +41,7 @@ export const program = (bundles: OutputBundle) =>
           const cacheKey = hash(asset.source)
           yield* Ref.update(cacheKeysRef, Array.append(cacheKey))
 
-          const cacheRaw = yield* storage.getItem(cacheKey)
+          const cacheRaw = yield* storage.get(cacheKey)
           const cache = cacheDecoder(cacheRaw)
 
           let buffer: Buffer<ArrayBufferLike>
@@ -54,7 +54,7 @@ export const program = (bundles: OutputBundle) =>
           if (Option.isSome(validCache)) {
             buffer = Buffer.from(validCache.value.bufferHash, 'base64')
           } else {
-            yield* storage.removeItem(cacheKey)
+            yield* storage.remove(cacheKey)
 
             const compressor = yield* getCompressorFromFileName(asset.fileName)
             const [duration, newBuffer] = yield* timed(
@@ -69,7 +69,7 @@ export const program = (bundles: OutputBundle) =>
               bufferHash: buffer.toString('base64'),
             }
 
-            yield* storage.setItem(cacheKey, JSON.stringify(newCache))
+            yield* storage.set(cacheKey, JSON.stringify(newCache))
           }
 
           asset.source = buffer
