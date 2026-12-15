@@ -23,7 +23,6 @@ catalog:
   picocolors: ^1.1.1
   pretty-bytes: ^7.2.0
   tegami: ^1.5.0
-  unstorage: ^1.17.6
   ohash: ^2.0.12
   taze: ^21.3.0
   svgo: ^4.1.0

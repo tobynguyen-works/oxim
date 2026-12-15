@@ -1,11 +1,14 @@
-import { pipe } from 'effect'
-import { xxh64 } from '@node-rs/xxhash'
-import { serialize } from 'ohash'
+import { Effect } from 'effect'
+import { Digest } from 'effect/crypto'
 
-export const hash = (input: any, seed?: bigint) =>
-  pipe(
-    input,
-    serialize,
-    () => xxh64(input, seed),
-    (it) => it.toString(16),
-  )
+const encoder = new TextEncoder()
+
+export const hash = (input: Uint8Array | string) =>
+  Effect.gen(function* () {
+    const digest = yield* Digest.Digest
+
+    return yield* digest.digestHex(
+      Digest.sha256,
+      typeof input === 'string' ? encoder.encode(input) : input,
+    )
+  })

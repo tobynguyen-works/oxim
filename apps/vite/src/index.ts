@@ -10,6 +10,7 @@ import { program } from './program'
 import { CACHE_FOLDER } from './constants'
 import { ConfigService, defaultConfig, type Config } from '@oxim/core'
 import { KeyValueStore } from 'effect/persistence'
+import { Digest } from 'effect/crypto'
 
 export default function Oxim(opts: Partial<Config> = {}): Plugin {
   const options = { ...defaultConfig, ...opts } satisfies Config
@@ -28,6 +29,7 @@ export default function Oxim(opts: Partial<Config> = {}): Plugin {
         Layer.provideMerge(ConfigLive),
         Layer.provideMerge(LoggerLive),
         Layer.provideMerge(StorageLive),
+        Layer.provideMerge(Digest.layerWebCrypto),
       )
 
       const app = pipe(

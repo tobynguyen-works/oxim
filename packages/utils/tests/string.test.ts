@@ -1,26 +1,20 @@
 import { describe, it, expect } from '@effect/vitest'
-import { Effect } from 'effect'
 import { formatBytes } from '../src'
 
-describe('pretty-bytes Effect wrappers', () => {
-  it.effect('should correctly format a standard number of bytes', () =>
-    Effect.gen(function* () {
-      const result = yield* formatBytes(1000)
-      expect(result).toBe('1 kB')
-    }),
-  )
+describe('formatBytes', () => {
+  it('should format a number of bytes with decimal units', () => {
+    expect(formatBytes(1000)).toBe('1 kB')
+  })
 
-  it.effect('should correctly format a bigint of bytes', () =>
-    Effect.gen(function* () {
-      const result = yield* formatBytes(1000000n)
-      expect(result).toBe('1 MB')
-    }),
-  )
+  it('should format a bigint of bytes', () => {
+    expect(formatBytes(1000000n)).toBe('1 MB')
+  })
 
-  it.effect('should correctly format zero bytes', () =>
-    Effect.gen(function* () {
-      const result = yield* formatBytes(0)
-      expect(result).toBe('0 B')
-    }),
-  )
+  it('should format zero bytes', () => {
+    expect(formatBytes(0)).toBe('0 B')
+  })
+
+  it('should round to two decimal places', () => {
+    expect(formatBytes(123456)).toBe('123.46 kB')
+  })
 })

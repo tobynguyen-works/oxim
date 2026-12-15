@@ -29,16 +29,16 @@ export const program = (bundles: OutputBundle) =>
     const counterRef = yield* Ref.make(1)
     const cacheKeysRef = yield* Ref.make<readonly string[]>([])
 
-    const configHash = hash(JSON.stringify(config))
+    const configHash = yield* hash(JSON.stringify(config))
     const cacheDecoder = decodeUnknownOption(CacheSchema)
 
     yield* Effect.forEach(
       assets,
       (asset) =>
         Effect.gen(function* () {
-          const oldBufferSizeBytes = yield* formatBytes((asset.source as Uint8Array).byteLength)
+          const oldBufferSizeBytes = formatBytes((asset.source as Uint8Array).byteLength)
 
-          const cacheKey = hash(asset.source)
+          const cacheKey = yield* hash(asset.source)
           yield* Ref.update(cacheKeysRef, Array.append(cacheKey))
 
           const cacheRaw = yield* storage.get(cacheKey)
@@ -80,7 +80,7 @@ export const program = (bundles: OutputBundle) =>
           const message =
             resolveTimeMs === 0
               ? '(reused cache entry)'
-              : `(before: ${oldBufferSizeBytes}) (after: ${yield* formatBytes(buffer.byteLength)})`
+              : `(before: ${oldBufferSizeBytes}) (after: ${formatBytes(buffer.byteLength)})`
 
           logger.info(
             `${asset.fileName} ${message} (${resolveTimeMs}ms) (${currentIndex}/${totalAssets})`,
