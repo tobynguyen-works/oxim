@@ -14,7 +14,7 @@ export const frontmatter = { icon: FileCog };
 
 ## PNG Options
 
-<Tabs :values="['Lossless', 'Lossy']">
+<Tabs :items="['Lossless', 'Lossy']">
   <Tab value="Lossless">
     <auto-type-table path="../../../packages/core/src/config.ts" name="PngLosslessCompressorOptions" />
   </Tab>
@@ -29,7 +29,7 @@ export const frontmatter = { icon: FileCog };
 
 ## WebP Options
 
-<Tabs :values="['Lossless', 'Lossy']">
+<Tabs :items="['Lossless', 'Lossy']">
   <Tab value="Lossless">
     <auto-type-table path="../../../packages/core/src/config.ts" name="LosslessCompressorOptions" />
   </Tab>
@@ -40,7 +40,7 @@ export const frontmatter = { icon: FileCog };
 
 ## AVIF Options
 
-<Tabs :values="['Lossless', 'Lossy']">
+<Tabs :items="['Lossless', 'Lossy']">
   <Tab value="Lossless">
     <auto-type-table path="../../../packages/core/src/config.ts" name="AvifLosslessCompressorOptions" />
   </Tab>

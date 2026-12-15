@@ -9,7 +9,7 @@ import vitesseDark from '@pierre/highlights/themes/vitesse-dark'
 
 const docs = defineDocs()
 
-export default createSite(docs.toSource(), { baseSlugs: ['docs'] })
+export default createSite(docs.toSource())
   .plugins(recommendedPreset(), ogImagePlugin(), stepsPlugin(), autoTypeTablePlugin())
   .config({
     markdown: { highlight: { themes: { light: vitesseLight, dark: vitesseDark } } },

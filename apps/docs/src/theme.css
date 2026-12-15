@@ -1,0 +1,8 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import 'vuesho/style/neutral.css';
+
+:root {
+  --font-sans: 'Geist Variable', 'Geist Variable fallback', sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono Variable fallback', monospace;
+}

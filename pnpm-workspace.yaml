@@ -6,6 +6,8 @@ packages:
 catalogMode: prefer
 
 catalog:
+  '@fontsource-variable/geist': ^5.3.1
+  '@fontsource-variable/geist-mono': ^5.3.1
   '@lucide/vue': ^1.92.0
   '@pierre/highlights': ^0.7.0
   '@vuesho/typescript': ^0.3.0
@@ -17,6 +19,7 @@ catalog:
   '@node-rs/xxhash': ^1.7.8
   '@types/node': ^22
   effect: ^4.2.1
+  fontaine: ^1.1.1
   image-meta: ^0.3.0
   jiti: ^2.7.0
   picocolors: ^1.1.1
