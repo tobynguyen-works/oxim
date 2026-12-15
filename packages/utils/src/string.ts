@@ -1,4 +1,4 @@
-import { Effect } from 'effect'
-import prettyBytes from 'pretty-bytes'
+import { ByteSize } from 'effect'
 
-export const formatBytes = (input: number | bigint) => Effect.sync(() => prettyBytes(input))
+export const formatBytes = (input: number | bigint) =>
+  ByteSize.format(ByteSize.bytes(input), { system: 'decimal' })
