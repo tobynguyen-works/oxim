@@ -8,7 +8,7 @@ import { timed } from 'effect/Effect'
 import { Logger } from './services/logger'
 import { garbageCollector } from './gc'
 import { CacheSchema, ConfigService, type Cache } from '@oxim/core'
-import { decodeUnknownOption } from 'effect/Schema'
+import { decodeUnknownOption, fromJsonString } from 'effect/Schema'
 import pkg from '../package.json'
 import { KeyValueStore } from 'effect/persistence'
 
@@ -30,7 +30,7 @@ export const program = (bundles: OutputBundle) =>
     const cacheKeysRef = yield* Ref.make<readonly string[]>([])
 
     const configHash = yield* hash(JSON.stringify(config))
-    const cacheDecoder = decodeUnknownOption(CacheSchema)
+    const cacheDecoder = decodeUnknownOption(fromJsonString(CacheSchema))
 
     yield* Effect.forEach(
       assets,
