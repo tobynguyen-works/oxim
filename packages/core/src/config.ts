@@ -1,43 +1,27 @@
 import { Context } from 'effect'
-import type { PngLossyCompressorOptions } from './compressors/png'
-import type { JpegLossyCompressorOptions } from './compressors/jpeg'
-import type { WebpLossyCompressorOptions } from './compressors/webp'
-import type { AvifLossyCompressorOptions } from './compressors/avif'
 import pkg from '../package.json'
+import type { AvifConfig, PNGLosslessOptions, PngQuantOptions } from '@napi-rs/image'
+import type { Simplify } from 'effect/Types'
 
-export type LosslessCompressionOptions = {
-  method: 'lossless'
-}
+type CompressionMode<Lossy, Lossless = unknown> =
+  | Simplify<{ method: 'lossless' } & Lossless>
+  | Simplify<{ method: 'lossy' } & Lossy>
 
-export type PngLossyCompressionOptions = {
-  method: 'lossy'
-} & PngLossyCompressorOptions
-
-export type JpegLossyCompressionOptions = {
-  method: 'lossy'
-} & JpegLossyCompressorOptions
-
-export type WebpLossyCompressionOptions = {
-  method: 'lossy'
-} & WebpLossyCompressorOptions
-
-export type AvifLossyCompressionOptions = {
-  method: 'lossy'
-} & AvifLossyCompressorOptions
-
-export type PngOptions = LosslessCompressionOptions | PngLossyCompressionOptions
-export type JpegOptions = LosslessCompressionOptions | JpegLossyCompressionOptions
-export type WebpOptions = LosslessCompressionOptions | WebpLossyCompressionOptions
-export type AvifOptions = LosslessCompressionOptions | AvifLossyCompressionOptions
+export type AvifCompressorOptions = CompressionMode<
+  AvifConfig,
+  Omit<AvifConfig, 'quality' | 'alphaQuality'>
+>
+export type JpegCompressorOptions = { quality: number }
+export type PngCompressorOptions = CompressionMode<PngQuantOptions, PNGLosslessOptions>
+export type WebpCompressorOptions = CompressionMode<JpegCompressorOptions>
 
 export type Config = {
   concurrency: number | 'unbounded'
-  png: PngOptions
-  jpeg: JpegOptions
-  webp: WebpOptions
-  avif: AvifOptions
+  png: PngCompressorOptions
+  jpeg: JpegCompressorOptions
+  webp: WebpCompressorOptions
+  avif: AvifCompressorOptions
 }
-
 export const defaultConfig: Config = {
   concurrency: 'unbounded',
   png: {
@@ -46,7 +30,6 @@ export const defaultConfig: Config = {
     minQuality: 70,
   },
   jpeg: {
-    method: 'lossy',
     quality: 80,
   },
   webp: {

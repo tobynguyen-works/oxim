@@ -17,7 +17,7 @@ describe('WebP Compressor', () => {
   it.effect('lossy compressed buffer must smaller or equal', () =>
     Effect.gen(function* () {
       const fixture = yield* loadFixture('../../fixtures/moon.png')
-      const buffer = yield* webpLossyCompressor(fixture, { quality: 70 })
+      const buffer = yield* webpLossyCompressor(fixture, 70)
 
       expect(buffer.length).toBeLessThanOrEqual(fixture.length)
     }).pipe(Effect.provide(NodeServices.layer)),

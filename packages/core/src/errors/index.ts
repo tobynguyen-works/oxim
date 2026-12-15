@@ -1,7 +1,7 @@
 import { Data } from 'effect'
 
 export class CannotCompressImageError extends Data.TaggedError('CannotCompressImageError')<{
-  message: string
+  readonly message: string
 }> {
   constructor(message?: string) {
     super({
