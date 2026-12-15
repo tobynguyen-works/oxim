@@ -3,17 +3,23 @@ import pkg from '../package.json'
 import type { AvifConfig, PNGLosslessOptions, PngQuantOptions } from '@napi-rs/image'
 import type { Simplify } from 'effect/Types'
 
-type CompressionMode<Lossy, Lossless = unknown> =
-  | Simplify<{ method: 'lossless' } & Lossless>
-  | Simplify<{ method: 'lossy' } & Lossy>
+type Lossless<Options = unknown> = Simplify<{ method: 'lossless' } & Options>
+type Lossy<Options> = Simplify<{ method: 'lossy' } & Options>
 
-export type AvifCompressorOptions = CompressionMode<
-  AvifConfig,
-  Omit<AvifConfig, 'quality' | 'alphaQuality'>
->
+export type LosslessCompressorOptions = Lossless
+
+export type AvifLosslessCompressorOptions = Lossless<Omit<AvifConfig, 'quality' | 'alphaQuality'>>
+export type AvifLossyCompressorOptions = Lossy<AvifConfig>
+export type AvifCompressorOptions = AvifLosslessCompressorOptions | AvifLossyCompressorOptions
+
 export type JpegCompressorOptions = { quality: number }
-export type PngCompressorOptions = CompressionMode<PngQuantOptions, PNGLosslessOptions>
-export type WebpCompressorOptions = CompressionMode<JpegCompressorOptions>
+
+export type PngLosslessCompressorOptions = Lossless<PNGLosslessOptions>
+export type PngLossyCompressorOptions = Lossy<PngQuantOptions>
+export type PngCompressorOptions = PngLosslessCompressorOptions | PngLossyCompressorOptions
+
+export type WebpLossyCompressorOptions = Lossy<{ quality: number }>
+export type WebpCompressorOptions = LosslessCompressorOptions | WebpLossyCompressorOptions
 
 export type Config = {
   concurrency: number | 'unbounded'
