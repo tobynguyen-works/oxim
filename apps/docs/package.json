@@ -5,7 +5,6 @@
   "scripts": {
     "dev": "vuesho dev",
     "build": "vuesho build",
-    "preview": "vuesho preview",
     "types:check": "vuesho prepare && vue-tsc --noEmit",
     "postinstall": "vuesho prepare"
   },
