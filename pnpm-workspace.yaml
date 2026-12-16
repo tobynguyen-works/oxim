@@ -26,7 +26,7 @@ catalog:
   taze: ^21.3.0
 
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
-  vite-plus: 1.9.0
+  vite-plus: 1.11.0
 
 overrides:
   vite@*: 'catalog:'
