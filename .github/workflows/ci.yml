@@ -1,12 +1,7 @@
 name: CI
 
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - 'apps/docs/**'
-
+  workflow_call:
   pull_request:
     branches:
       - main
