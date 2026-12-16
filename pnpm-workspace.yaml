@@ -15,14 +15,14 @@ catalog:
   '@tobyngn/tsconfig': ^1.0.1
   '@effect/platform-node': ^4.2.1
   '@effect/vitest': ^4.2.1
-  '@napi-rs/image': ^1.15.0
+  '@napi-rs/image': ^1.16.1
   '@types/node': ^22
   effect: ^4.2.1
   fontaine: ^1.1.1
   jiti: ^2.7.0
   picocolors: ^1.1.1
   takumi-js: ^2.23.2
-  tegami: ^1.5.0
+  tegami: ^1.5.1
   taze: ^21.3.0
 
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
