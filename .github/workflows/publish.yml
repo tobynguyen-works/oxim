@@ -26,6 +26,6 @@ jobs:
       - run: vpr build
 
       - name: Version & publish packages
-        run: vpr tegami ci
+        run: pnpm run tegami ci
         env:
           GITHUB_TOKEN: ${{ github.token }}
