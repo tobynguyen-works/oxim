@@ -3,11 +3,26 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "blume dev",
-    "build": "blume build",
-    "doctor": "blume doctor"
+    "dev": "vuesho dev",
+    "build": "vuesho build",
+    "types:check": "vuesho prepare && vue-tsc --noEmit",
+    "postinstall": "vuesho prepare"
   },
   "dependencies": {
-    "blume": "catalog:"
+    "@fontsource-variable/geist": "catalog:",
+    "@fontsource-variable/geist-mono": "catalog:",
+    "@lucide/vue": "catalog:",
+    "@pierre/highlights": "catalog:",
+    "fontaine": "catalog:",
+    "takumi-js": "catalog:",
+    "vue": "^3.5.46",
+    "vuesho": "^0.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@vuesho/typescript": "catalog:",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8",
+    "vue-tsc": "^3.3.14"
   }
 }

@@ -1,16 +1,17 @@
+import { CacheSchema, ConfigService, type Cache } from '@oxim/core'
 import { formatBytes, hash } from '@oxim/utils'
 import { Array, Duration, Effect, Option, Path, pipe, Ref } from 'effect'
-import type { OutputBundle } from 'vite/rolldown'
-import { compress } from './compressor'
-import { getCompressorFromFileName } from './utils'
-import { SUPPORTED_FORMATS } from './constants'
 import { timed } from 'effect/Effect'
-import { Logger } from './services/logger'
-import { garbageCollector } from './gc'
-import { CacheSchema, ConfigService, type Cache } from '@oxim/core'
-import { decodeUnknownOption, fromJsonString } from 'effect/Schema'
-import pkg from '../package.json'
 import { KeyValueStore } from 'effect/persistence'
+import { decodeUnknownOption, fromJsonString } from 'effect/Schema'
+import type { OutputBundle } from 'vite/rolldown'
+
+import pkg from '../package.json'
+import { compress } from './compressor'
+import { SUPPORTED_FORMATS } from './constants'
+import { garbageCollector } from './gc'
+import { Logger } from './services/logger'
+import { getCompressorFromFileName } from './utils'
 
 export const program = (bundles: OutputBundle) =>
   Effect.gen(function* () {

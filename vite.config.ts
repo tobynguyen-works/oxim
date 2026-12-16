@@ -1,5 +1,5 @@
-import { defineConfig } from 'vite-plus'
 import { recommended as effectRules } from '@effect/tsgo/oxlint-presets'
+import { defineConfig } from 'vite-plus'
 
 export default defineConfig({
   staged: {
@@ -7,8 +7,10 @@ export default defineConfig({
   },
   fmt: {
     tabWidth: 2,
-    semi: false,
     singleQuote: true,
+    printWidth: 100,
+    semi: false,
+    sortImports: true,
   },
   lint: {
     extends: [effectRules],
@@ -18,6 +20,7 @@ export default defineConfig({
       'effecttsgo/unstable-api-usage': 'off',
     },
     options: { typeAware: true, typeCheck: true },
+    plugins: ['import', 'promise', 'node'],
   },
   run: {
     cache: true,

@@ -1,6 +1,7 @@
 import { describe, it, expect } from '@effect/vitest'
 import { Effect } from 'effect'
 import { Digest } from 'effect/crypto'
+
 import { hash } from '../src'
 
 describe('hash', () => {

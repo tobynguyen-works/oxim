@@ -1,6 +1,7 @@
+import { NodeServices } from '@effect/platform-node'
 import { describe, expect, it } from '@effect/vitest'
 import { Effect } from 'effect'
-import { NodeServices } from '@effect/platform-node'
+
 import { webpLosslessCompressor, webpLossyCompressor } from '../src'
 import { loadFixture } from '../src/utils'
 

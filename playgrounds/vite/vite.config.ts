@@ -1,5 +1,5 @@
-import { defineConfig } from 'vite-plus'
 import Oxim from '@oxim/vite'
+import { defineConfig } from 'vite-plus'
 
 export default defineConfig({
   plugins: [Oxim()],

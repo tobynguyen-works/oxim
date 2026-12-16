@@ -6,23 +6,30 @@ packages:
 catalogMode: prefer
 
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
-  vite-plus: 1.9.0
-
+  '@fontsource-variable/geist': ^5.3.1
+  '@fontsource-variable/geist-mono': ^5.3.1
+  '@lucide/vue': ^1.92.0
+  '@pierre/highlights': ^0.7.0
+  '@vuesho/typescript': ^0.3.0
   '@effect/tsgo': 0.78.0
   '@tobyngn/tsconfig': ^1.0.1
   '@effect/platform-node': ^4.2.1
   '@effect/vitest': ^4.2.1
   '@napi-rs/image': ^1.15.0
-  '@node-rs/xxhash': ^1.7.8
   '@types/node': ^22
-  blume: ^2.2.3
   effect: ^4.2.1
-  image-meta: ^0.3.0
+  fontaine: ^1.1.1
   jiti: ^2.7.0
   picocolors: ^1.1.1
+  takumi-js: ^2.23.2
   tegami: ^1.5.0
   taze: ^21.3.0
 
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite-plus: 1.9.0
+
 overrides:
   vite@*: 'catalog:'
+
+minimumReleaseAgeExclude:
+  - '@lucide/vue@1.92.0'

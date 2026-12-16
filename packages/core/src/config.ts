@@ -1,7 +1,8 @@
-import { Context } from 'effect'
-import pkg from '../package.json'
 import type { AvifConfig, PNGLosslessOptions, PngQuantOptions } from '@napi-rs/image'
+import { Context } from 'effect'
 import type { Simplify } from 'effect/Types'
+
+import pkg from '../package.json'
 
 type Lossless<Options = unknown> = Simplify<{ method: 'lossless' } & Options>
 type Lossy<Options> = Simplify<{ method: 'lossy' } & Options>

@@ -1,4 +1,5 @@
 import { describe, it, expect } from '@effect/vitest'
+
 import { formatBytes } from '../src'
 
 describe('formatBytes', () => {

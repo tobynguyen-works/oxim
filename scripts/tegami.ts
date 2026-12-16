@@ -21,9 +21,6 @@ const paper = tegami({
     '@oxim/core': {
       group: 'oxim',
     },
-    '@oxim/storage': {
-      group: 'oxim',
-    },
     '@oxim/utils': {
       group: 'oxim',
     },

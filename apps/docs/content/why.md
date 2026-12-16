@@ -1,9 +1,5 @@
 ---
 title: Why Oxim?
-
-sidebar:
-  label: Why?
-  icon: circle-question-mark
 ---
 
 ## The Image Trilemma
@@ -22,44 +18,40 @@ Oxim provides flexible image compression, allowing you to choose between lossy a
 
 Here is a comparison of a PNG image before and after lossless compression:
 
-<Tabs>
-  <Tab title="Before (1192 KB)">
+<Tabs :items="['Before (1192 KB)', 'After (872.6 KB)']" >
+  <Tab value="Before (1192 KB)">
     <img src="../assets/alpha_0.png" />
   </Tab>
-  <Tab title="After (872.6 KB)">
+  <Tab value="After (872.6 KB)">
     <img src="../assets/alpha_1.png" />
   </Tab>
 </Tabs>
 
 If bandwidth is your primary concern, you can apply lossy compression (for example, configuring `maxQuality: 80`) to achieve significant file size reductions:
 
-<Tabs>
-  <Tab title="Before (1192 KB)">
+<Tabs :items="['Before (1192 KB)', 'After (264.8 KB)']" >
+  <Tab value="Before (1192 KB)">
     <img src="../assets/alpha_0.png" />
   </Tab>
-  <Tab title="After (264.8 KB)">
+  <Tab value="After (264.8 KB)">
     <img src="../assets/alpha_2.png" />
   </Tab>
 </Tabs>
 
 ## Oxim workflow
 
-<Steps>
-  <Step title="Bundler run">
-    Oxim hooks into the bundling step, after bundler has produced the output assets (JS, CSS, SVG,
-    images and so on).
-  </Step>
-  <Step title="Collect supported images">
-    The plugin goes through every emitted asset and keeps only the ones with a supported format.
-    Anything else, such as `app.js`, `style.css` or` icon.svg`, is skipped and left untouched.
-  </Step>
-  <Step title="Compress with napi-rs/image">
-    Each matched image's buffer is passed to `napi-rs/image`. It runs in native Rust code and
-    returns a new, smaller buffer. This is where your lossy mode (with the quality setting) or
-    lossless mode applies.
-  </Step>
-  <Step title="Replace the old buffer">
-    The original buffer in the bundle is swapped for the compressed one under the same file name, so
-    references in your code and HTML don't change. The bundle then ships with the smaller images.
-  </Step>
-</Steps>
+#### 1. Bundler run
+
+Oxim hooks into the bundling step, after bundler has produced the output assets (JS, CSS, SVG, images and so on).
+
+#### 2. Collect supported images
+
+The plugin goes through every emitted asset and keeps only the ones with a supported format. Anything else, such as `app.js`, `style.css` or` icon.svg`, is skipped and left untouched.
+
+#### 3. Compress with napi-rs/image
+
+Each matched image's buffer is passed to `napi-rs/image`. It runs in native Rust code and returns a new, smaller buffer. This is where your lossy mode (with the quality setting) or lossless mode applies.
+
+#### 4. Replace the old buffer
+
+The original buffer in the bundle is swapped for the compressed one under the same file name, so references in your code and HTML don't change. The bundle then ships with the smaller images.

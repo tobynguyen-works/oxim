@@ -1,6 +1,7 @@
 import { NodeServices } from '@effect/platform-node'
 import { describe, expect, it } from '@effect/vitest'
 import { Effect } from 'effect'
+
 import { pngLosslessCompressor, pngLossyCompressor } from '../src'
 import { loadFixture } from '../src/utils'
 

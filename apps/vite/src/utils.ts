@@ -1,4 +1,5 @@
 import { Effect, Path } from 'effect'
+
 import type { Compressor } from './compressor'
 
 const extensionMap: Record<string, Compressor> = {
