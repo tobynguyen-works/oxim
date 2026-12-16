@@ -1,6 +1,6 @@
 {
   "name": "@oxim/core",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": false,
   "description": "A core library of Oxim.",
   "homepage": "https://github.com/phi-industries/oxim#readme",

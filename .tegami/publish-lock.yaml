@@ -1,46 +1,30 @@
 core:changelogs:
-  - content: "---\npackages:\n  group:oxim:\n    type: minor\n---\n\n## Replace `@oxim/storage` with native Effect KV storage\n"
-    filename: 2026-12-16-mxptbpnz.md
-    v: 0.0.0
-  - content: "---\npackages:\n  group:oxim:\n    replay:\n      - exit-prerelease(npm:@oxim/vite)\n      - exit-prerelease(npm:@oxim/core)\n      - exit-prerelease(npm:@oxim/storage)\n      - exit-prerelease(npm:@oxim/utils)\n---\n\n### Update deps\n"
-    filename: 2026-10-15-mv96r3wo.md
-    v: 0.0.0
-  - content: "---\npackages:\n  group:oxim:\n    replay:\n      - exit-prerelease(npm:@oxim/vite)\n      - exit-prerelease(npm:@oxim/storage)\n      - exit-prerelease(npm:@oxim/core)\n      - exit-prerelease(npm:@oxim/utils)\n---\n\n### Fix Oxim cache invalidation\n\nAutomatically regenerates the cache when outdated due to a version update or configuration change.\n"
-    filename: 2026-10-16-mvafzdvc.md
-    v: 0.0.0
-  - content: "---\npackages:\n  npm:@oxim/core:\n    replay:\n      - exit-prerelease(npm:@oxim/core)\n---\n\n### Update default config\n\n- Set all compressing options to using lossy method\n"
-    filename: 2026-10-15-mv9n9mha.md
+  - content: "---\npackages:\n  group:oxim:\n    type: patch\n---\n\n## Oxim never checks whether the result is bigger\n\nOxim always applies the optimized buffer. However in some situations, the optimized buffer can be larger than the unoptimized one.\n"
+    filename: 2026-12-16-mxq0wxpu.md
     v: 0.0.0
 core:packages:
   - id: npm:@oxim/monorepo
     updated: false
   - id: npm:@oxim/docs
     updated: false
+  - id: npm:@playground/vite
+    updated: true
   - changelogIds:
-      - 2026-12-16-mxptbpnz.md
-      - 2026-10-15-mv96r3wo.md
-      - 2026-10-16-mvafzdvc.md
+      - 2026-12-16-mxq0wxpu.md
     id: npm:@oxim/vite
     updated: true
   - changelogIds:
-      - 2026-12-16-mxptbpnz.md
-      - 2026-10-15-mv96r3wo.md
-      - 2026-10-15-mv9n9mha.md
-      - 2026-10-16-mvafzdvc.md
+      - 2026-12-16-mxq0wxpu.md
     id: npm:@oxim/core
     updated: true
   - changelogIds:
-      - 2026-12-16-mxptbpnz.md
-      - 2026-10-15-mv96r3wo.md
-      - 2026-10-16-mvafzdvc.md
+      - 2026-12-16-mxq0wxpu.md
     id: npm:@oxim/utils
-    updated: true
-  - id: npm:@playground/vite
     updated: true
 npm:packages:
   - id: npm:@oxim/monorepo
   - id: npm:@oxim/docs
-  - id: npm:@oxim/vite
   - id: npm:@playground/vite
+  - id: npm:@oxim/vite
   - id: npm:@oxim/core
   - id: npm:@oxim/utils

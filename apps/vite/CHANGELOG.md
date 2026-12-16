@@ -1,3 +1,9 @@
+## @oxim/vite@1.0.1
+
+### Oxim never checks whether the result is bigger
+
+Oxim always applies the optimized buffer. However in some situations, the optimized buffer can be larger than the unoptimized one.
+
 ## @oxim/vite@1.0.0
 
 ### Replace `@oxim/storage` with native Effect KV storage
