@@ -1,4 +1,3 @@
-import { Effect } from 'effect'
 import {
   avifLosslessCompressor,
   avifLossyCompressor,
@@ -9,6 +8,7 @@ import {
   webpLosslessCompressor,
   webpLossyCompressor,
 } from '@oxim/core'
+import { Effect } from 'effect'
 
 export type Compressor = 'png' | 'jpeg' | 'avif' | 'webp'
 

@@ -1,16 +1,17 @@
-import type { Plugin } from 'vite-plus'
-import pkg from '../package.json'
-import { Duration, Effect, Layer, pipe } from 'effect'
 import { NodeServices } from '@effect/platform-node'
-import { convertMillisecondsToSeconds } from './utils'
-import { sync, tap, timed } from 'effect/Effect'
-import pc from 'picocolors'
-import { createLogger, Logger } from './services/logger'
-import { program } from './program'
-import { CACHE_FOLDER } from './constants'
 import { ConfigService, defaultConfig, type Config } from '@oxim/core'
-import { KeyValueStore } from 'effect/persistence'
+import { Duration, Effect, Layer, pipe } from 'effect'
 import { Digest } from 'effect/crypto'
+import { sync, tap, timed } from 'effect/Effect'
+import { KeyValueStore } from 'effect/persistence'
+import pc from 'picocolors'
+import type { Plugin } from 'vite-plus'
+
+import pkg from '../package.json'
+import { CACHE_FOLDER } from './constants'
+import { program } from './program'
+import { createLogger, Logger } from './services/logger'
+import { convertMillisecondsToSeconds } from './utils'
 
 export default function Oxim(opts: Partial<Config> = {}): Plugin {
   const options = { ...defaultConfig, ...opts } satisfies Config

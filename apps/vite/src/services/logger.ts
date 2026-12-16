@@ -1,6 +1,7 @@
 import { Context } from 'effect'
-import pkg from '../../package.json'
 import type { PluginContext } from 'vite/rolldown'
+
+import pkg from '../../package.json'
 
 interface LoggerService {
   info: (msg: string) => void

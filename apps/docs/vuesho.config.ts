@@ -1,12 +1,11 @@
-import { createSite, recommendedPreset } from 'vuesho/config'
-import { defineDocs } from 'vuesho/content'
-import { ogImagePlugin } from 'vuesho/og'
-import { stepsPlugin } from 'vuesho/markdown'
+import vitesseDark from '@pierre/highlights/themes/vitesse-dark'
+import vitesseLight from '@pierre/highlights/themes/vitesse-light'
 import { autoTypeTablePlugin } from '@vuesho/typescript'
 import { googleFonts } from 'takumi-js/helpers'
-
-import vitesseLight from '@pierre/highlights/themes/vitesse-light'
-import vitesseDark from '@pierre/highlights/themes/vitesse-dark'
+import { createSite, recommendedPreset } from 'vuesho/config'
+import { defineDocs } from 'vuesho/content'
+import { stepsPlugin } from 'vuesho/markdown'
+import { ogImagePlugin } from 'vuesho/og'
 
 const docs = defineDocs()
 

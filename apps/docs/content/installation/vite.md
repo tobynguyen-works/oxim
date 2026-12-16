@@ -10,8 +10,8 @@ description: Install Oxim, import it to your web bundlers
 Then, declare it in your `vite.config.ts`
 
 ```ts title="vite.config.ts"
-import { defineConfig } from 'vite'
 import Oxim from '@oxim/vite'
+import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [

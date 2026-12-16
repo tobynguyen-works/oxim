@@ -1,5 +1,6 @@
 import { Transformer, type AvifConfig } from '@napi-rs/image'
 import { tryPromise } from 'effect/Effect'
+
 import { CannotCompressImageError } from '../errors'
 
 export const avifLosslessCompressor = (

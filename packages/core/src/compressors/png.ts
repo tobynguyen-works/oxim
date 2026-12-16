@@ -5,6 +5,7 @@ import {
   type PngQuantOptions,
 } from '@napi-rs/image'
 import { tryPromise } from 'effect/Effect'
+
 import { CannotCompressImageError } from '../errors'
 
 export const pngLosslessCompressor = (buffer: Uint8Array, options?: PNGLosslessOptions) =>
