@@ -58,19 +58,30 @@ export const program = (bundles: OutputBundle) =>
             yield* storage.remove(cacheKey)
 
             const compressor = yield* getCompressorFromFileName(asset.fileName)
-            const [duration, newBuffer] = yield* timed(
-              compress(asset.source as Uint8Array, compressor),
+            const result = yield* timed(compress(asset.source as Uint8Array, compressor)).pipe(
+              Effect.map(Option.some),
+              Effect.catchTag('CannotCompressImageError', (error) =>
+                Effect.sync(() => {
+                  logger.warn(`${asset.fileName} skipped: ${error.message}`)
+                  return Option.none()
+                }),
+              ),
             )
+
+            if (Option.isNone(result)) return
+
+            const [duration, newBuffer] = result.value
             buffer = newBuffer
             runningTime = duration
 
-            const newCache: Cache = {
-              version: pkg.version,
-              configHash,
-              bufferHash: buffer.toString('base64'),
-            }
-
-            yield* storage.set(cacheKey, JSON.stringify(newCache))
+            yield* storage.set(
+              cacheKey,
+              JSON.stringify({
+                version: pkg.version,
+                configHash,
+                bufferHash: buffer.toString('base64'),
+              } satisfies Cache),
+            )
           }
 
           if (buffer.byteLength > (asset.source as Uint8Array).byteLength) asset.source = buffer
