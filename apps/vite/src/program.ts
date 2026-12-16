@@ -73,7 +73,7 @@ export const program = (bundles: OutputBundle) =>
             yield* storage.set(cacheKey, JSON.stringify(newCache))
           }
 
-          asset.source = buffer
+          if (buffer.byteLength > (asset.source as Uint8Array).byteLength) asset.source = buffer
 
           const currentIndex = yield* Ref.getAndUpdate(counterRef, (it) => it + 1)
           const resolveTimeMs = pipe(Duration.toMillis(runningTime), Math.round)
