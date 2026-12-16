@@ -23,7 +23,7 @@ export const program = (bundles: OutputBundle) =>
     const assets = pipe(
       Object.values(bundles),
       Array.filter((it) => it.type === 'asset'),
-      Array.filter((it) => SUPPORTED_FORMATS.has(path.extname(it.fileName).slice(1))),
+      Array.filter((it) => SUPPORTED_FORMATS.has(path.extname(it.fileName).slice(1).toLowerCase())),
     )
 
     const totalAssets = assets.length
