@@ -26,7 +26,7 @@ export default createSite(docs.toSource())
       baseUrl: 'https://oxim.tobyngn.me',
       git: {
         provider: 'github',
-        user: 'tobynguyen27',
+        user: 'phi-industries',
         repo: 'oxim',
         url: 'https://github.com',
         branch: 'main',

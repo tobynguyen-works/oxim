@@ -44,8 +44,8 @@ Oxim is licensed under the [MIT](LICENSE) license.
 [contributing-guide]: https://github.com/tobynguyen27/contribute
 [website-badge]: https://img.shields.io/badge/Website-blue
 [website-url]: https://oxim.tobynguyen.net
-[license-badge]: https://img.shields.io/github/license/tobynguyen-works/oxim
-[license-url]: https://github.com/tobynguyen-works/oxim/blob/main/LICENSE
-[ci-badge]: https://github.com/tobynguyen-works/oxim/actions/workflows/ci.yml/badge.svg?event=push&branch=main
-[ci-url]: https://github.com/tobynguyen-works/oxim/actions/workflows/ci.yml?query=event%3Apush+branch%3Amain
+[license-badge]: https://img.shields.io/github/license/phi-industries/oxim
+[license-url]: https://github.com/phi-industries/oxim/blob/main/LICENSE
+[ci-badge]: https://github.com/phi-industries/oxim/actions/workflows/ci.yml/badge.svg?event=push&branch=main
+[ci-url]: https://github.com/phi-industries/oxim/actions/workflows/ci.yml?query=event%3Apush+branch%3Amain
 [x-url]: https://x.com/iamtobynguyen

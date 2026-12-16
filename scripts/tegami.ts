@@ -10,7 +10,7 @@ const paper = tegami({
   },
   plugins: [
     github({
-      repo: 'tobynguyen-works/oxim',
+      repo: 'phi-industries/oxim',
       versionPr: {
         base: 'main',
       },

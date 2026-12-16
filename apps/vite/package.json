@@ -8,15 +8,15 @@
     "vite",
     "vite-plugin"
   ],
-  "homepage": "https://github.com/tobynguyen-works/oxim#readme",
+  "homepage": "https://github.com/phi-industries/oxim#readme",
   "bugs": {
-    "url": "https://github.com/tobynguyen-works/oxim/issues"
+    "url": "https://github.com/phi-industries/oxim/issues"
   },
   "license": "MIT",
   "author": "Toby Nguyen <hi@tobynguyen.net>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tobynguyen-works/oxim.git",
+    "url": "git+https://github.com/phi-industries/oxim.git",
     "directory": "apps/vite"
   },
   "files": [
