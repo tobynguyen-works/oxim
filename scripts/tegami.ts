@@ -5,7 +5,6 @@ import { github } from 'tegami/plugins/github'
 const paper = tegami({
   groups: {
     oxim: {
-      prerelease: 'rc',
       syncBump: true,
     },
   },
