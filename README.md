@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/phi-industries/oxim@main/assets/logo.svg" alt="Oxim">
+  <img src="https://cdn.jsdelivr.net/gh/phi-industries/oxim@main/.github/assets/logo.svg" alt="Oxim">
 </p>
 
 <div align="center">
