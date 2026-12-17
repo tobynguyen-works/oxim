@@ -2,7 +2,7 @@ import vitesseDark from '@pierre/highlights/themes/vitesse-dark'
 import vitesseLight from '@pierre/highlights/themes/vitesse-light'
 import { autoTypeTablePlugin } from '@vuesho/typescript'
 import { googleFonts } from 'takumi-js/helpers'
-import { createSite, recommendedPreset } from 'vuesho/config'
+import { createSite, recommendedPreset, vercelImage } from 'vuesho/config'
 import { defineDocs } from 'vuesho/content'
 import { stepsPlugin } from 'vuesho/markdown'
 import { ogImagePlugin } from 'vuesho/og'
@@ -17,6 +17,7 @@ export default createSite(docs.toSource())
     }),
     stepsPlugin(),
     autoTypeTablePlugin(),
+    vercelImage({ formats: ['image/avif', 'image/webp'], minimumCacheTTL: 3600 }),
   )
   .config({
     markdown: { highlight: { themes: { light: vitesseLight, dark: vitesseDark } } },
