@@ -1,16 +1,5 @@
 <p align="center">
-  <br>
-  <br>
-  <a href="https://oxim.tobynguyen.net" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/logo-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./.github/assets/logo-light.svg">
-      <img alt="Oxim logo" src="./.github/assets/logo-dark.svg" height="60">
-    </picture>
-  </a>
-  <br>
-  <br>
-  <br>
+  <img src="https://cdn.jsdelivr.net/gh/phi-industries/oxim@main/assets/logo.svg" alt="Oxim">
 </p>
 
 <div align="center">
